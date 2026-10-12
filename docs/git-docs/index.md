@@ -36,6 +36,8 @@ git branch -M main
 git remote add origin https://github.com/Adeoye369/web-learn.git
 
 #If this is your first time pushing this branch, use the `-u` flag to set the upstream tracking relationship. This allows you to simply use `git push` in the future
+git remote add origin https://github.com/Adeoye369/djangotutorial.git
+git branch -M main
 git push -u origin main
 ```
 

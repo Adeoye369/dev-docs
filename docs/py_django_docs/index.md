@@ -11,9 +11,22 @@
         
 In directory you want to work in run the following command:
 
-```powershell
+```sh
     django-admin startproject prodman djangotutorial
 ```
+More Better direction:
+```sh
+    py_project >> mkdir rangoapp_prj; cd rangoapp_prj
+    py_project/rangoapp_prj >> py -m venv .venv
+    (.venv) py_project/rangoapp_prj >> .venv/Scripts/activate.bat # (for Powershell).venv/Scripts/Activate.ps1
+    (.venv) pip install django
+
+    # Make rangoapp_prj django project folder
+    (.venv) py_project/rangoapp_prj >> django-admin startproject app_root .
+```
+
+Unlike the previous command that makes **djangotutorial** main folder, we use `.` to indicate that we'll be 
+using **rangoapp_prj** our current folder as django project folder and **app_root** as starter root directory
 
 Let’s look at what startproject created:
 

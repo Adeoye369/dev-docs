@@ -1,6 +1,6 @@
 site_name: Dev Docs
 
-nav:
+# nav:
   # - CG Dev : 
   #   - Get Started : graphics/setting-up-opengl.md
   #   - Basic Opengl : graphics/the-basics-opengl.md

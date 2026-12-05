@@ -56,9 +56,6 @@
         ALTER ROLE my_django_user SET default_transaction_isolation TO 'read committed';
         ALTER ROLE my_django_user SET timezone TO 'UTC';
 
-        -- Grant full administrative rights over the DB to your user
-        GRANT ALL PRIVILEGES ON DATABASE my_django_db TO my_django_user;
-
         -- Exit the database interface
         \q
         ```
@@ -129,3 +126,21 @@ GRANT ALL ON SCHEMA public TO my_django_user;
 ```
 
 
+## Some useful Database query
+
+```sh
+
+# Changing the superuser password
+ALTER USER postgres WITH PASSWORD 'your_new_secure_password';
+
+# to list all the databases
+\l
+
+# if not logged in and you only just want to show dbs and log out, (password needed)
+psql -U postgres -c "\l"
+
+
+\t
+SELECT datname FROM pg_database WHERE datistemplate = false;
+
+```

@@ -572,3 +572,147 @@ class ResultsView(generic.DetailView):
 However, for `ListView`, the automatically generated context variable is `question_list`. 
 To override this we provide the `context_object_name` attribute, specifying that we want to use `latest_question_list `instead. As an alternative approach, you could change your templates to match the new default context variables – but it’s a lot easier to tell Django to use the variable you want.
 
+## Templates,  Statics & Extending Template
+
+### Template
+
+Make sure you include *`template`* in `DIRS` in *settings.py*
+
+```py title="app_main/settings.py" hl_lines="4"
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': ['template'],
+        'APP_DIRS': True,
+        . . . .
+]
+```
+
+### Static
+
+For static files, make sure you add `STATICFILES_DIRS`:
+
+```py title="app_main/settings.py" hl_lines="3-5"
+STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [
+BASE_DIR / 'static'
+]
+```
+
+### Extending Template
+
+1. use `{% block title %}` or `{% block content %}` in case where it's need
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %} My Default Site Title {% endblock %}</title>
+</head>
+<body>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
+
+```
+2. Override the content or title in child template
+
+```html
+{% extends 'base.html' %}
+
+{% block title %}Home Page - My Site{% endblock %}
+
+{% block content %}
+    <h1>Welcome to the Home Page</h1>
+{% endblock %}
+
+```
+
+## Passing Value into Included Html
+
+It is possible to pass variables to a reusable HTML template in Django using the with keyword inside the 
+`{% include %}` tag. 
+This lets you pass custom data—like React/Vue props or function arguments—each time you reuse a snippet
+
+1. Basic Usage with `with`:
+
+First, create a partial template (commonly prefixed with an underscore) that expects variable names
+
+```html title='templates/partials/_card.html'
+<div class="card">
+  <h3>{{ heading }}</h3>
+  <p>{{ description }}</p>
+</div>
+```
+
+Next, include that template in your main page and pass values using *key=value* pairs. You can pass hardcoded strings or existing template variables
+
+```html title="templates/app_main/home.html"
+<!-- Passing hardcoded strings -->
+{% include "../partials/_card.html" with heading="Welcome" description="Thanks for visiting." %}
+
+<!-- Passing existing context variables -->
+{% include "../partials/_card.html" with heading=article.title description=article.summary %}
+
+```
+
+2. Isolating Variables with only
+
+By default, an included template inherits all variables from the parent page's context. To prevent accidental variable collisions and make your component strictly reusable, append the `only` keyword to the end of the tag.
+
+```html
+{% include "partials/_card.html" with heading="Profile" description=user.bio only %}
+```
+With only added, `_card.html` will only have access to `heading` and `description`, ignoring any other variables from the parent view.
+
+
+3. Passing HTML Content as a Variable
+
+If you need to **pass HTML tags inside a variable** rather than plain text, apply the `|safe` filter inside the partial template so Django does not escape the markup.
+
+
+```html title="templates/partials/_alert.html"
+<div class="alert">
+  {{ message|safe }}
+</div>
+```
+### Limit to only a portion of the list 
+
+You make use of `|slice"limit"` something like `user_list|slice:"5"` or ``msg_list|slice:"1:8"``
+
+```html hl_lines="2"
+    <h1 class="sp-head">Welcome HomeMer  </h1>
+    {% include "../_room-list.html" with room_discuss=room_discuss|slice:"2" only %}
+    <h3 style="width: 50vw; margin: 50px auto">  >> <a href="{% url 'rooms:room-home'%}">Go To Rooms </a></h3>
+```
+
+## Model sorting records by Updated and Created items first
+
+```py hl_lines="6 7"
+class Room(models.Model):
+    host = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    topic = models.ForeignKey(Topic, on_delete=models.SET_NULL, null=True)
+    . . . .
+
+    class Meta:
+        ordering = ['-updated', '-created']
+
+```
+
+### Going BACK or Refering BACK in django
+
+```html
+<form action="" method="POST">
+        {% csrf_token %}
+        <h2>Are you sure you want to delete Room : 
+            <span style="color: orange; font-weight: bold">'{{room.name|slice:":30"}}...'</span> ?
+        </h2>
+        <button> Yes </button> &emsp; 
+        <button> <a href="{{request.META.HTTP_REFERER|default:'/'}}"> NO </a></button>
+    </form>
+```
+
+## Implementing Search with Q look up
+

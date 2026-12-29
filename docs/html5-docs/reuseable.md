@@ -223,3 +223,114 @@ ul[role='list'],ol[role='list'] {
 ```
 
 </div>
+
+## Simple tab Click
+
+![alt text](img/image-94.png)
+
+```html
+<div class="tab-demo">
+        <div class="container">
+            <div class="tabs-group">
+
+                    <button class="tab active" data-p-target="grid-basic">Grid Basics</button>
+                    <button class="tab"        data-p-target="grid-auto">Grid Auto rows</button>
+                    <button class="tab"        data-p-target="bento">Grid Bento</button>
+                    <button class="tab"        data-p-target="stacking">Grid Stacking</button>
+                    <button class="tab"        data-p-target="responsive">Grid Responsive</button>
+            </div>
+
+            <div class="panels-group">
+                    <div class="panel active" id="grid-basic">
+                        <h2>Grid Basics </h2>
+                        <p>Latest updates here.</p>
+                    </div>
+            
+                    <div class="panel" id="grid-auto">
+                        <h2>Grid Auto Rows </h2>
+                        <p>Latest updates here.</p>
+                    </div>
+            
+                    <div class="panel" id="bento">
+                        <h2>Grid Bento Example </h2>
+                        <p>Latest updates here.</p>
+                    </div>
+            
+                    <div class="panel" id="stacking">
+                        <h2>Grid Stacking </h2>
+                        <p>Latest updates here.</p>
+                    </div>
+            
+                    <div class="panel" id="responsive">
+                        <h2>Responsive Grid Example </h2>
+                        <p>Latest updates here.</p>
+                    </div>
+            </div>
+           
+        </div>
+  
+</div>
+```
+
+```js
+const tabs = document.querySelectorAll('.tab')
+const panels = document.querySelectorAll('.panel')
+
+tabs.forEach( tab => tab.addEventListener('click', ()=>{
+
+        // hide all active tabs and panels
+        tabs.forEach(t => t.classList.remove('active'))
+        panels.forEach(p => p.classList.remove('active'))
+
+        // make tab active
+        tab.classList.add('active') 
+
+        // make panel active
+        const panelTarget = document.getElementById(tab.dataset.pTarget)
+        panelTarget.classList.add('active')
+    })
+
+)
+```
+
+```css
+  @import url('https://googleapis.com');
+    body {font-family: 'poppins', sans-serif;}
+
+    button {border-radius: 5px; border: none; box-shadow: 0px 2px 3px gray ;}
+
+    .tab-demo  > .container{
+        max-width: min(600px, 80vw);
+        margin:auto;
+
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 10px;
+        background-color: #caf7ff;
+        padding: 0.5rem;
+    }
+
+    .tabs-group{
+        margin-top: 2rem;
+        display: flex; 
+        flex-direction: column;
+    }
+    .tab {margin-bottom: 5px;}
+    .tab.active {color: white; background-color: rgb(0, 162, 162);}
+
+    .panel { display: none;}
+    .panel.active{
+        display: block;
+        animation: fadeIn 0.5s ease-in-out forwards;
+    }
+
+    .panel h2 {color: rgb(0, 162, 162);}
+    .panel > p {
+        background-color:aliceblue ;
+        min-height: 300px; padding: 5px;margin: 5px;
+    }
+
+    @keyframes fadeIn {
+        from{ opacity: 0; } to{ opacity: 1; }
+    }
+```

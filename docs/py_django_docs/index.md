@@ -716,3 +716,17 @@ class Room(models.Model):
 
 ## Implementing Search with Q look up
 
+```py
+
+```
+
+## Hide part of HTML in some pages
+
+using `request.resolver_match.view_name` across your entire template is completely safe and consistent—you can mix namespaced and non-namespaced URLs in the same `{% if %}` block without any issues:
+
+```html
+{% if request.resolver_match.view_name != 'rooms:login' and request.resolver_match.view_name != 'home' %}
+    <!-- Hidden on both 'rooms:login' and non-namespaced 'home' -->
+{% endif %}
+
+```

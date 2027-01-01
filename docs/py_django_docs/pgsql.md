@@ -47,14 +47,12 @@
 
         # Option A: Make your django user the absolute owner of the database (Recommended)
         ALTER DATABASE my_django_db OWNER TO my_django_user;
-
-        -- Option B: Keep current ownership but explicitly grant schema write permissions
-        GRANT ALL ON SCHEMA public TO my_django_user;
-
         -- Configure performance and region encoding settings
         ALTER ROLE my_django_user SET client_encoding TO 'utf8';
         ALTER ROLE my_django_user SET default_transaction_isolation TO 'read committed';
         ALTER ROLE my_django_user SET timezone TO 'UTC';
+
+        
 
         -- Exit the database interface
         \q

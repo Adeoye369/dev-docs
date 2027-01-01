@@ -334,3 +334,150 @@ tabs.forEach( tab => tab.addEventListener('click', ()=>{
         from{ opacity: 0; } to{ opacity: 1; }
     }
 ```
+
+## Carousel Auto Time
+
+![alt text](img/{378161F4-2286-43B6-9DF7-848CBC2DF0EA}.png)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test concepts</title>
+    <style>
+        :root{
+            --color-border: #aaa;
+            --color-progress: #016caa;
+            --progress-duration: 4s;
+        }
+        .prod-process {
+            max-width: min(80vw, 500px);
+            margin: 2rem auto;
+            font-family: system-ui, 'Helvetica Neue', sans-serif;
+            border:1px solid var(--color-border);
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: space-evenly;
+            border-bottom:1px solid var(--color-border); 
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: none;
+            position: relative;
+            cursor: pointer;
+            width: 100%;
+            padding: 0.4rem 0;
+        }
+
+        .tab-btn:not(:last-child){
+            border-right:1px solid var(--color-border); 
+        }
+
+        .progress-bar{
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: var(--color-progress);
+        }
+
+        .tab-btn.active .progress-bar{
+            animation: fillBar var(--progress-duration) linear forwards;
+        }
+
+        @keyframes fillBar {
+            from {width: 0%;} to{width: 100%;}
+        }
+
+        .tab-panels-container{ padding: 0.5rem;}
+        .tab-panel { display: none; }
+        .tab-panel.active{ display: block; }
+    </style>
+</head>
+<body>
+    <div class="prod-process">
+        <div class="tabs-container">
+          <button class="tab-btn active" data-index="0">
+            <span>1. Plan</span>
+            <div class="progress-bar"></div>
+          </button>
+          <button class="tab-btn" data-index="1">
+            <span>2. Build</span>
+            <div class="progress-bar"></div>
+          </button>
+          <button class="tab-btn" data-index="2">
+            <span>3. Launch</span>
+            <div class="progress-bar"></div>
+          </button>
+          <button class="tab-btn" data-index="3">
+            <span>4. Finished </span>
+            <div class="progress-bar"></div>
+          </button>
+        </div>
+
+        <div class="tab-panels-container">
+            <div class="tab-panel active">
+                 <h3>Plan Your Project</h3>
+                 <p>Outline your core features and target audience before writing code.</p>
+            </div>
+            <div class="tab-panel">
+            <h3>Build the Prototype</h3>
+            <p>Focus on clean architecture, responsive design, and core functionality.</p>
+          
+            </div>
+            <div class="tab-panel">
+                 <h3>Launch & Iterate</h3>
+                <p>Deploy your app to production and gather real user feedback.</p>
+            </div>
+            <div class="tab-panel">
+            <h3>Feedback & Restart</h3>
+            <p>Production and gather real user feedback. Here is where we start again</p>
+          
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+document.addEventListener('DOMContentLoaded', ()=>{
+
+        const tabs = document.querySelectorAll('.tab-btn')
+        const panels = document.querySelectorAll('.tab-panel')
+        const duration = 4000 // 4s same as the progess animation
+        let currentIndex = 0
+        let timer = null
+
+        function activateTab(index){
+        // Reset all tabs and panels
+        tabs?.forEach(   tab =>  tab.classList.remove('active'))
+        panels?.forEach( panel => panel.classList.remove('active'))
+
+        tabs[index].classList.add('active')
+        panels[index].classList.add('active')
+        currentIndex = index;
+
+        clearTimeout(timer)
+        timer = setTimeout(()=>{
+        const nextIndex = (currentIndex + 1) % tabs.length
+        activateTab(nextIndex)
+        }, duration)
+        }
+
+        // handles click 
+        tabs.forEach((tab, idx) => tab.addEventListener('click', ()=>{
+            activateTab(idx)
+        }))
+
+        //Start progress
+        activateTab(0)
+})
+    </script>
+</body>
+</html>
+```

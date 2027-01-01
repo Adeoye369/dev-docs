@@ -564,3 +564,31 @@ console.log(a); // 5
 console.log(b); // 1
 
 ```
+
+### More Destructing Examples
+
+```html
+          <button class="tab-btn active" data-index="0">
+            <span>1. Plan</span>
+          </button>
+
+          <button class="tab-btn" data-index="1">
+            <span>2. Build</span>
+            <p data-user-id="034411230FE" data-v ='somed' data-c="someyou">data some</p>
+            <div class="progress-bar"></div>
+          </button>
+          . . .
+```
+
+```js
+  let tabs = document.querySelectorAll('.tab-btn')
+  let q1 = tabs[1].querySelector('p')
+
+  // Object destructuring
+  let {userId, v, c} = q1.dataset; 
+  console.log(userId, v, c) // output: 034411230FE somed someyou
+
+  // Array destructuring
+  let [tab1, tab2, ...rest] = tabs;
+  console.log(tab1, tab2, rest)
+```
